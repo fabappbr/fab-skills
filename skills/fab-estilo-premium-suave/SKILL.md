@@ -4,7 +4,7 @@ description: "Dá ao site ou app da Fabapp AI, construído ou editado pelo termi
 license: MIT
 metadata:
   author: Equipe Fabapp
-  version: 1.0.0
+  version: 1.0.1
   title: Estilo Premium Suave
   edition: terminal
 ---
@@ -72,11 +72,11 @@ Se o dono já tem cor de marca, ela vira o `primary` do clima escolhido, e o res
 
 Você grava a linha do clima escolhido em `apps/<slug>/fab.config.json → theme` (é o único lugar onde hex e nome de fonte aparecem; chaves em `references/fabapp-cli.md`) e envia com `fabapp push`. O tema só aparece no ar no próximo `fabapp deploy`.
 
-- Vidro Etéreo: `mode` `"dark"`, `primary` `#8B7CF6`, `bg` `#050505`, `text` `#F5F5F5`, sem `accent` (a plataforma deriva do violeta); `titleFont` `Unbounded`, `bodyFont` `Geist`. O bloco `dark` recebe os MESMOS `bg`, `card`, `text` e `primary`. Armadilha: com `mode: "dark"` a plataforma usa a paleta `dark`; se ela ficar vazia, entra o escuro padrão da plataforma no lugar do preto profundo do clima.
+- Vidro Etéreo: `mode` `"dark"`, `primary` `#8B7CF6`, `bg` `#050505`, `text` `#F5F5F5`, sem `accent` (a plataforma deriva do violeta); `titleFont` `Sora`, `bodyFont` `Geist`. O bloco `dark` recebe os MESMOS `bg`, `card`, `text` e `primary`. Armadilha: com `mode: "dark"` a plataforma usa a paleta `dark`; se ela ficar vazia, entra o escuro padrão da plataforma no lugar do preto profundo do clima.
 - Luxo Editorial: `mode` `"light"`, `primary` `#4A3A2E`, `bg` `#FDFBF7`, `text` `#2A211C`, `accent` `#E6E9DF`; `titleFont` `Fraunces`, `bodyFont` `Plus Jakarta Sans`.
-- Estrutura Suave: `mode` `"light"`, `primary` `#18181B`, `bg` `#F4F4F5`, `text` `#18181B`, `accent` `#E4E4E7`; `titleFont` `Bricolage Grotesque`, `bodyFont` `Geist`.
+- Estrutura Suave: `mode` `"light"`, `primary` `#18181B`, `bg` `#F4F4F5`, `text` `#18181B`, `accent` `#E4E4E7`; `titleFont` `Hanken Grotesk`, `bodyFont` `Geist`.
 - Nos três: `card` igual ao `bg` (o núcleo da dupla moldura se destaca pela casca, pelo brilho interno e pela sombra, não pela cor), `primaryFg` igual ao `bg` do clima (texto da pílula sobre o principal), `titleTracking` `"-0.03em"`, `radius` `16` (os cartões de vitrine usam o raio grande próprio do estilo por classe). Se o dono tem cor de marca, ela entra em `primary` (e no `primary` do bloco `dark`, no Vidro Etéreo), com `primaryFg` que dê contraste sobre ela.
-- Fontes pagas da original trocadas: Clash Display por Bricolage Grotesque, PP Editorial New por Fraunces; Geist e Plus Jakarta Sans já estão no Google Fonts. Nunca use Inter, Roboto, Arial, Open Sans ou Helvetica.
+- Fontes pagas da original trocadas: Clash Display por Hanken Grotesk, PP Editorial New por Fraunces; Geist e Plus Jakarta Sans já estão no Google Fonts. Nunca use Inter, Roboto, Arial, Open Sans ou Helvetica.
 
 Fontes pelo nome exato do catálogo do Google Fonts: nome errado não dá erro, o app sai na fonte do sistema.
 

@@ -4,7 +4,7 @@ description: "Para apps da Fabapp AI construídos ou editados pelo terminal (CLI
 license: MIT
 metadata:
   author: Equipe Fabapp
-  version: 1.0.0
+  version: 1.1.0
   title: Direção de Arte
   edition: terminal
 ---
@@ -156,7 +156,7 @@ ousadia; "vivo, animado" sobe movimento; "arejado" baixa densidade; "completo, c
      `bg`, `card`, `text`, `accent`, `destructive` em #rrggbb, `radius` (número), `titleFont`, `bodyFont`,
      `titleTracking` (pela forma da fonte, em `references/construcao.md`) e, quando houver escuro, `dark: {bg, card,
      text, primary}`. Nunca escreva `primaryText` (é derivado). Não existe `preset`: você escreve os valores. Mostre
-     ao dono em linguagem leiga ("fundo azul-noite, botão amarelo-placa, títulos em letra condensada de placa").
+     ao dono em linguagem leiga ("fundo azul-noite, botão amarelo-placa, títulos em letra firme de placa").
    - A frase "Identidade visual: <tom em 2 ou 3 palavras>, cor principal <a palavra comum da cor, do mesmo matiz da
      `primary`: verde, azul, marinho, vermelho, laranja, rosa, roxo, amarelo, dourado, turquesa, ciano, preto,
      grafite, cinza, lima, magenta>." e um parágrafo "Direção visual:" de até 70 palavras com a tese, a primeira tela,

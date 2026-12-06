@@ -4,7 +4,7 @@ description: "Transforma um print, foto de tela, desenho, mockup ou export de de
 license: MIT
 metadata:
   author: Equipe Fabapp
-  version: 1.0.0
+  version: 1.0.1
   title: Da Imagem ao Código
   edition: terminal
 ---

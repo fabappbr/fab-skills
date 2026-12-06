@@ -118,8 +118,8 @@ O nome da coluna Título vai em `titleFont` e o da coluna Texto em `bodyFont`, e
 |---|---|---|
 | grotesca limpa (estilo interface) | Geist | Geist |
 | grotesca refinada | Instrument Sans | Instrument Sans |
-| grotesca com personalidade | Bricolage Grotesque | Geist |
-| geométrica larga | Unbounded | Geist |
+| grotesca com personalidade | Schibsted Grotesk | Geist |
+| geométrica larga | Outfit | Geist |
 | display condensada de impacto | Anton (só título) | Archivo |
 | sans preta monolítica | Archivo Black (só título) | Archivo |
 | serifa editorial | Newsreader ou Fraunces | Geist ou Plus Jakarta Sans |

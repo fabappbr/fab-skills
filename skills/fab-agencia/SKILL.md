@@ -4,7 +4,7 @@ description: Cria e publica na Fabapp AI sites profissionais com acabamento de g
 license: MIT
 metadata:
   author: Felipe Santos (Fabapp AI)
-  version: 1.4.0
+  version: 1.4.1
   title: Fab Agência
   edition: terminal
 ---

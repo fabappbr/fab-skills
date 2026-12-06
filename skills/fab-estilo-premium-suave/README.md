@@ -35,15 +35,15 @@ Pacote estético de acabamento de estúdio caro para site ou app na Fabapp: trê
 | 1. Objetivo nível agência: profundidade, ritmo, microinteração, movimento fluido | Abertura; item 11 da lista final | Mantido |
 | 1. Mandato de variância: nunca o mesmo layout duas vezes | "Variedade" nos arranjos; plano registra clima e arranjos | Adaptado: páginas vizinhas não repetem arranjo; registro por escrito |
 | 2. Fontes proibidas (Inter, Roboto, Arial, Open Sans, Helvetica) | Proibição 1; lista no `brand` do briefing | Mantido (nome de fonte só na seção do briefing) |
-| 2. Fontes premium (Geist, Clash Display, PP Editorial New, Plus Jakarta Sans) | Briefing, `brand` por clima | Clash Display por Bricolage Grotesque, PP Editorial New por Fraunces (todas conferidas no catálogo da plataforma); a tabela de climas descreve em palavras |
+| 2. Fontes premium (Geist, Clash Display, PP Editorial New, Plus Jakarta Sans) | Briefing, `brand` por clima | Clash Display por Hanken Grotesk, PP Editorial New por Fraunces (todas conferidas no catálogo da plataforma); a tabela de climas descreve em palavras |
 | 2. Ícones grossos proibidos; Phosphor Light ou Remix Line | Proibição 2 | lucide com `strokeWidth={1.25}` (kit e QA de ícones usam lucide) |
 | 2. Borda cinza genérica e sombra dura proibidas | Proibição 3; critério | Mantido |
 | 2. Navbar grudada de ponta a ponta; 3 colunas simétricas sem espaço | Proibição 4 | Mantido (`gap-10` mínimo em 3 colunas) |
 | 2. `linear`/`ease-in-out` e mudança instantânea proibidos | Proibição 5; critério | Mantido; exceção do laço do `Marquee` |
 | 3. Motor de variância "silencioso" | Briefing (clima pelo nicho, confirmado com o dono) e plano (arranjo pelo conteúdo) | A escolha deixa de ser aleatória: vira decisão registrada |
-| 3.A Vidro Etéreo `#050505`, orbes roxo/esmeralda, cartões com `backdrop-blur-2xl`, fio branco/10, grotesca larga | Tabela (em palavras); `brand` no briefing; Fundo e textura | Orbes com `bg-primary/25` e `bg-success/15` desfocados; cartões SEM blur (a própria seção 6 da original proíbe blur em conteúdo que rola); Unbounded |
+| 3.A Vidro Etéreo `#050505`, orbes roxo/esmeralda, cartões com `backdrop-blur-2xl`, fio branco/10, grotesca larga | Tabela (em palavras); `brand` no briefing; Fundo e textura | Orbes com `bg-primary/25` e `bg-success/15` desfocados; cartões SEM blur (a própria seção 6 da original proíbe blur em conteúdo que rola); Sora |
 | 3.A Luxo Editorial `#FDFBF7`, sálvia, café, serifa variável, grão 0.03 | Tabela (em palavras); `brand` no briefing; Fundo e textura | Fraunces; grão fixo sem ponteiro |
-| 3.A Estrutura Suave: prata ou branco, grotesca forte, sombras ambiente difusas | Tabela (em palavras); `brand` no briefing; Fundo e textura | Bricolage Grotesque; sombra `rgba` difusa (sem hex) |
+| 3.A Estrutura Suave: prata ou branco, grotesca forte, sombras ambiente difusas | Tabela (em palavras); `brand` no briefing; Fundo e textura | Hanken Grotesk; sombra `rgba` difusa (sem hex) |
 | 3.B Bento assimétrico + colapso no celular | Arranjo 1 | Mantido com `lg:grid-cols-12` |
 | 3.B Cascata em Z com rotação -2/3 graus + colapso | Arranjo 2 | Mantido |
 | 3.B Divisão editorial + pílulas de imagem rolando | Arranjo 2 e 3; Imagens | `ScrollRow` (a plataforma proíbe `overflow-x-auto`) |

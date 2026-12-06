@@ -15,24 +15,27 @@ Em todas, `card` pode receber o mesmo valor do `bg`.
 
 | Semente | Mundo (de onde vem) | Estratégia e cena | primary | primaryFg | bg | text | accent | titleFont | bodyFont | radius |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Azulejo e Louça | azulejo português, louça de padaria, balcão de mármore | Comprometida, clara (16,2 / 6,9) | #1d4fb8 | #f5f8fc | #f5f8fc | #0e1a36 | #dfe8fa | Young Serif | Hanken Grotesk | 6 |
-| Placa de Feira | lona de barraca, caixote, preço pintado à mão | Paleta cheia, clara (14,9 / 5,0) | #c8321c | #f4f8ec | #f4f8ec | #1b2410 | #fde9b7 | Alfa Slab One | Chivo | 4 |
-| Estrada e Oficina | placa verde de rodovia, faixa amarela, graxa | Encharcada, escura (10,7 / 7,3) | #f5c518 | #123f2f | #123f2f | #f1f5ef | #114533 | Barlow Condensed | Public Sans | 2 |
+| Azulejo e Louça | azulejo português, louça de padaria, balcão de mármore | Comprometida, clara (16,2 / 6,9) | #1d4fb8 | #f5f8fc | #f5f8fc | #0e1a36 | #dfe8fa | Epilogue | Hanken Grotesk | 6 |
+| Placa de Feira | lona de barraca, caixote, preço pintado à mão | Paleta cheia, clara (14,9 / 5,0) | #c8321c | #f4f8ec | #f4f8ec | #1b2410 | #fde9b7 | Archivo | Chivo | 4 |
+| Estrada e Oficina | placa verde de rodovia, faixa amarela, graxa | Encharcada, escura (10,7 / 7,3) | #f5c518 | #123f2f | #123f2f | #f1f5ef | #114533 | Red Hat Display | Public Sans | 2 |
 | Receituário | receita carimbada, azulejo branco de consultório, verde petróleo | Contida, clara (14,5 / 6,1) | #0b6b5c | #f7faf9 | #f7faf9 | #102a26 | #e0f6f0 | Schibsted Grotesk | Atkinson Hyperlegible Next | 10 |
-| Quadra de Bairro | piso de quadra pintado, linha branca, placar amarelo | Encharcada, escura (10,1 / 7,3) | #ffd23f | #173f70 | #173f70 | #f7f9fc | #0d3a70 | Anton | Radio Canada | 4 |
-| Cartela de Esmalte | cartela de cores de esmaltaria, frasco, laca | Comprometida, clara (17,1 / 6,5) | #b0124a | #fcf7fa | #fcf7fa | #22101a | #f5e0ea | Bodoni Moda | Albert Sans | 2 |
-| Poste de Barbeiro | poste listrado, couro de cadeira, cromo, fim de tarde | Contida, escura (15,0 / 4,1) | #e0463b | #0b0f14 | #141d27 | #eef1f4 | #1f2b38 | Staatliches | Onest | 4 |
-| Lousa e Giz | quadro verde de escola, giz amarelo, caderno de chamada | Encharcada, escura (11,0 / 7,4) | #f2c14e | #1e3a2c | #1e3a2c | #eef3ea | #214133 | Gabarito | Golos Text | 8 |
-| Carimbo de Cartório | tinta de carimbo violeta, papel timbrado, fichário | Contida, clara (16,0 / 8,2) | #3b3f9c | #f6f7f9 | #f6f7f9 | #171b29 | #e3e4f5 | Libre Caslon Display | Libre Franklin | 2 |
+| Quadra de Bairro | piso de quadra pintado, linha branca, placar amarelo | Encharcada, escura (10,1 / 7,3) | #ffd23f | #173f70 | #173f70 | #f7f9fc | #0d3a70 | Sora | Radio Canada | 4 |
+| Cartela de Esmalte | cartela de cores de esmaltaria, frasco, laca | Comprometida, clara (17,1 / 6,5) | #b0124a | #fcf7fa | #fcf7fa | #22101a | #f5e0ea | Outfit | Albert Sans | 2 |
+| Poste de Barbeiro | poste listrado, couro de cadeira, cromo, fim de tarde | Contida, escura (15,0 / 4,1) | #e0463b | #0b0f14 | #141d27 | #eef1f4 | #1f2b38 | Space Grotesk | Onest | 4 |
+| Lousa e Giz | quadro verde de escola, giz amarelo, caderno de chamada | Encharcada, escura (11,0 / 7,4) | #f2c14e | #1e3a2c | #1e3a2c | #eef3ea | #214133 | Lexend | Golos Text | 8 |
+| Carimbo de Cartório | tinta de carimbo violeta, papel timbrado, fichário | Contida, clara (16,0 / 8,2) | #3b3f9c | #f6f7f9 | #f6f7f9 | #171b29 | #e3e4f5 | Manrope | Libre Franklin | 2 |
 | Planta Baixa | cópia heliográfica azul, cota, régua de escala | Encharcada, escura (12,1 / 13,8) | #ffffff | #0f2c59 | #0f2c59 | #eaf1fb | #15376c | Host Grotesk | Host Grotesk | 0 |
-| Viveiro | estufa, muda em saquinho, etiqueta de planta | Comprometida, clara (14,8 / 6,0) | #2f6b2f | #f4f8f1 | #f4f8f1 | #14261a | #e1f0d8 | Petrona | Karla | 12 |
-| Coleira e Petisco | coleira de náilon, pote de ração, brinquedo de borracha | Paleta cheia, clara (15,2 / 3,3) | #e2620e | #1c1f33 | #f4f7ff | #1c1f33 | #ffe6d1 | Tilt Warp | Rethink Sans | 16 |
-| Vitral | vitral de capela, chumbo entre vidros, luz âmbar | Paleta cheia, clara (16,0 / 9,7) | #1e3a8a | #f5f7fb | #f5f7fb | #151a33 | #fde6bf | Brygada 1918 | Source Serif 4 | 6 |
-| Bandeirinha | varal de festa junina, chita, papel de seda | Paleta cheia, clara (16,0 / 4,8) | #d42c28 | #f5faff | #f5faff | #1d1a33 | #fff0b3 | Shrikhand | Asap | 20 |
-| Guarda-sol | guarda-sol listrado, água de piscina, coral de praia | Paleta cheia, clara (14,0 / 5,2) | #0e7482 | #f1fafa | #f1fafa | #0d2b33 | #fff1e6 | Unbounded | Commissioner | 24 |
+| Viveiro | estufa, muda em saquinho, etiqueta de planta | Comprometida, clara (14,8 / 6,0) | #2f6b2f | #f4f8f1 | #f4f8f1 | #14261a | #e1f0d8 | Figtree | Karla | 12 |
+| Coleira e Petisco | coleira de náilon, pote de ração, brinquedo de borracha | Paleta cheia, clara (15,2 / 3,3) | #e2620e | #1c1f33 | #f4f7ff | #1c1f33 | #ffe6d1 | Plus Jakarta Sans | Rethink Sans | 16 |
+| Vitral | vitral de capela, chumbo entre vidros, luz âmbar | Paleta cheia, clara (16,0 / 9,7) | #1e3a8a | #f5f7fb | #f5f7fb | #151a33 | #fde6bf | Instrument Sans | Source Serif 4 | 6 |
+| Bandeirinha | varal de festa junina, chita, papel de seda | Paleta cheia, clara (16,0 / 4,8) | #d42c28 | #f5faff | #f5faff | #1d1a33 | #fff0b3 | Albert Sans | Asap | 20 |
+| Guarda-sol | guarda-sol listrado, água de piscina, coral de praia | Paleta cheia, clara (14,0 / 5,2) | #0e7482 | #f1fafa | #f1fafa | #0d2b33 | #fff1e6 | Urbanist | Commissioner | 24 |
 | Livro-Caixa | livro contábil verde, caneta tinteiro, pauta dupla | Contida, clara (15,3 / 7,1) | #13603f | #f6f8f6 | #f6f8f6 | #0f2419 | #dceee2 | Chivo | Public Sans | 4 |
 
 Como usar uma semente:
+- As fontes de título da tabela são todas de interface, de largura normal (ver "Fonte de título em app" abaixo).
+  Só um site de páginas públicas, sem login nem tela de trabalho, pode trocar o título por uma fonte de exibição
+  do mesmo mundo.
 - Escolha pela afinidade de MUNDO com a direção escolhida, nunca pelo setor escrito na tabela. Uma padaria pode
   nascer de "Placa de Feira"; um escritório de contabilidade pode nascer de "Planta Baixa".
 - Variação controlada: gire o matiz da `primary` e do `accent` em até 20 graus e troque UMA das fontes por outra da
@@ -56,7 +59,7 @@ Exemplo de `theme` a partir de uma semente (Lousa e Giz, sem giro), em `apps/<sl
     "bg": "#1e3a2c", "card": "#1e3a2c", "text": "#eef3ea",
     "accent": "#214133",
     "radius": 8,
-    "titleFont": "Gabarito", "bodyFont": "Golos Text", "titleTracking": "-0.02em",
+    "titleFont": "Lexend", "bodyFont": "Golos Text", "titleTracking": "-0.02em",
     "dark": { "bg": "#1e3a2c", "card": "#1e3a2c", "text": "#eef3ea", "primary": "#f2c14e" }
   }
 }
@@ -84,18 +87,33 @@ Rota de exceção: se o dono nomeou a fonte, ou a marca já existe com ela, use 
 (painel, agenda, cadastro), uma fonte de trabalho neutra (Inter, Public Sans, IBM Plex Sans, Atkinson Hyperlegible
 Next) é a escolha certa para o CORPO; a personalidade fica no título.
 
+## Fonte de título em app: só fonte de interface
+
+O `titleFont` do tema vale para o app inteiro: a capa, mas também o "Entrar" do login, o título do painel e o de
+cada cadastro. Por isso, em tudo que tem login, formulário ou tela de trabalho (app, sistema, painel, loja, agenda,
+área de membros), o título sai de uma fonte desenhada para tela, em largura normal:
+
+Space Grotesk, Manrope, Epilogue, Sora, Geist, Outfit, Plus Jakarta Sans, Figtree, Urbanist, Lexend, Red Hat
+Display, Archivo, Instrument Sans, Onest, Albert Sans, Hanken Grotesk, Work Sans, Schibsted Grotesk, e as grotescas
+com caráter da lista abaixo.
+
+Fonte condensada, larga, de letreiro, de peso único ou serifada de exibição NÃO entra em `titleFont` de app: em peso
+alto ela vira cartaz no meio de uma tela de trabalho e cansa em quem usa o dia todo. Esses grupos da lista abaixo
+ficam só para site de páginas públicas (landing, institucional, portfólio), em título a partir de 28px. A
+personalidade do app vem de cor, composição, imagem e peso. Se o dono nomeou a fonte, use a dele.
+
 ## Fontes por voz (todas conferidas no catálogo)
 
 Títulos:
 - Grotesca com caráter: Schibsted Grotesk, Familjen Grotesk, Hanken Grotesk, Host Grotesk, Rethink Sans,
   Geologica, Golos Text, Onest, Albert Sans, Red Hat Display, Funnel Display, Mona Sans, Chivo, Wix Madefor Display.
-- Condensada, de placa ou de esporte: Barlow Condensed, Saira Condensed, Sofia Sans Extra Condensed, Asap
+- Condensada, de placa ou de esporte (só site público): Barlow Condensed, Saira Condensed, Sofia Sans Extra Condensed, Asap
   Condensed, Archivo Narrow, Big Shoulders; de peso único: Anton, League Gothic, Staatliches, Fjalla One.
-- Larga ou geométrica: Unbounded, Encode Sans Expanded, Parkinsans, Gabarito; de peso único: Dela Gothic One.
-- Serifada de exibição (só quando o mundo pede, com o motivo escrito): Bodoni Moda, Brygada 1918, Besley, Petrona,
+- Larga ou geométrica (só site público): Encode Sans Expanded, Parkinsans, Gabarito; de peso único: Dela Gothic One.
+- Serifada de exibição (só site público, quando o mundo pede, com o motivo escrito): Bodoni Moda, Brygada 1918, Besley, Petrona,
   Alegreya, Vollkorn, Zilla Slab; de peso único: Young Serif, Gloock, Libre Caslon Display, Hedvig Letters Serif,
   Alfa Slab One.
-- Arredondada ou de letreiro: Tilt Warp, Baloo 2, Grandstander, Shrikhand, Bagel Fat One, Chonburi, Bungee.
+- Arredondada ou de letreiro (só site público): Tilt Warp, Baloo 2, Grandstander, Shrikhand, Bagel Fat One, Chonburi, Bungee.
 - Mono (só para dado, código ou medida, nunca como fantasia de "técnico"): Martian Mono, Azeret Mono, Spline Sans Mono.
 
 Corpo (sans ou serif com regular e negrito): Hanken Grotesk, Schibsted Grotesk, Onest, Golos Text, Albert Sans, Red
