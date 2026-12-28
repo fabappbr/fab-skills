@@ -24,9 +24,31 @@ Use a tabela para formar a PRIMEIRA hipótese, nunca para pular a confirmação.
 | 403 | Sem permissão | Regra `create` fechada para quem envia (formulário de visitante sem `create:'public'`); alterar/apagar registro de outra pessoa (padrão: só o dono altera); papel sem a permissão; `sendPush` por quem não é admin; pessoa que ainda não confirmou o e-mail | Achar QUAL regra recusa e ajustar só ela ao uso real. Formulário de visitante: `{"read":"role:admin","create":"public","update":"role:admin","delete":"role:admin"}` |
 | 403 "e-mail não verificado" logo depois do cadastro | App com confirmação de e-mail no modo obrigatório: a pessoa existe mas não confirmou, e o servidor recusa toda chamada dela | Código grava `collection(...).create` logo após `signup()` | Dado extra do cadastro no `profile` do `signup()`; demais gravações esperam `user.email_verified`; tela "Confirme seu e-mail" + `resendVerification()`, com aviso de que o e-mail pode não ter chegado |
 | 404 | Rota ou registro não existe | Link para rota fora de `src/routes.tsx`; chamada a `/api/<coisa>` inventada; id que não existe | Rota real; tela de "não encontrado" com voltar. App não tem servidor próprio: lógica de servidor é função de backend |
-| 409 | Já existe | Cadastro duplicado, convite repetido | Mensagem "Já existe..." com link para o existente; conferir com `count` antes de criar |
+| 409 | Conflito | Cadastro duplicado, convite repetido; `increment` num campo que guarda texto | Mensagem "Já existe..." com link para o existente. Para nunca duplicar, `bulkUpsert([registro], { key, mode: 'insert_only' })`: conferir com `count` antes deixa passar dois cliques ao mesmo tempo |
 | 422 | Campo desconhecido, obrigatório faltando ou tipo errado | Id renomeado; campo `required` fora do formulário; `money` como texto; `date` com hora; `enum` fora das opções; rótulo no lugar do id do `ref`; `list` que não é array | Alinhar o envio ao schema. Validar com `zod` antes de enviar, para o erro aparecer no campo |
+| 424 | A função de backend ou um serviço externo falhou | `e.code` diz qual: `function_failed` (a função quebrou sem tratar o erro), `function_timeout` (passou de 30 s), `functions_unavailable`; sem código conhecido, é a própria função ou o serviço que ela chama | Ver "Botão que chama função de backend" abaixo |
 | 429 | Limite diário (e-mail do app) | Muitos `notify('email')` | Avisar; não reenviar em laço |
+
+## Botão que chama função de backend (`callFunction`)
+
+| Sintoma | Causa provável | Como confirmar | Conserto na causa |
+|---|---|---|---|
+| TODA ação da mesma função falha, de uma hora para outra, com mensagem genérica (424) | O arquivo da função importa algo que não chega ao servidor: `../src/...` ou `@/...` (o servidor recebe só a pasta `functions/`), ou pacote fora do `package.json`. O app compila, mas a função cai antes da primeira linha e nenhum `try/catch` dela roda | buscar `import` em `functions/`; ver qual edição criou o `import` | Trazer o código para dentro do próprio arquivo da função e apagar a cópia de `src/`. Não mexer nas telas |
+| 404 `function_not_found` | Nome diferente entre a chamada e o arquivo, ou arquivo fora de `functions/` na raiz | buscar no código por `callFunction(` e comparar com os arquivos | Mesmo nome nos dois lados |
+| 401 ou 403 antes de a função rodar | `fab.functions.json` pede login ou papel que a pessoa não tem; função fora do manifesto vale como `"user"` | Ler o manifesto e pensar com que papel a pessoa entra | Ajustar só essa entrada. `"public"` apenas para tela que funciona sem login |
+| 403 `feature_locked` ou `function_apps_limit` | O plano do dono não libera funções, ou já há 2 apps com função no Starter | A mensagem do erro | Dizer ao dono; não é defeito do código |
+| 422 em toda chamada | A tela envia `{ id }` e a função lê `{ postId }`, ou a função grava campo fora do schema | Comparar o objeto enviado, o que a função lê do corpo e o schema | Um nome só nos três lugares |
+| 424 `function_failed`, mensagem genérica | Exceção que a função não tratou | Procurar `await` fora de `try/catch` | `try/catch` no corpo inteiro, 4xx com `detail`, `ctx.log` do erro |
+| Responde certo e a tela não muda | A tela lê `res.liked` e a função devolve `{ ok, data: { liked } }` | Comparar o `Response` com o que a tela lê | Alinhar o formato |
+| Lista vazia dentro da função | Filtro com valor `undefined`: não casa nenhum registro e não dá erro | Seguir de onde vem o valor do filtro | Tratar o vazio antes da leitura |
+
+## Curtir, comentar, seguir, salvar
+
+- Cada curtida é um registro próprio (quem curtiu + o quê). O total mostrado vem de `count` ou de um contador somado com `increment`, nunca de ler o número e gravar de volta: dois cliques juntos perdem um.
+- Somar no `post` de outra pessoa pela tela dá 403, porque só quem criou altera. Não abra a edição do `post` para todos: conte os registros de curtida, ou some o contador numa função de backend.
+- "Curte e volta": a gravação foi recusada e a tela desfez. O defeito está na recusa. "Curte, mas some ao recarregar": a tela pintou sem gravar, ou a leitura inicial não busca a curtida da pessoa.
+- Clicar duas vezes cria duas curtidas: desabilite o botão enquanto envia e grave com chave única.
+- Nada acontece, nem mensagem: veja se um link ou cartão clicável por cima captura o toque (`stopPropagation`, elemento `absolute inset-0`), ou se o `catch` engole o erro.
 
 ## Tela e comportamento
 
@@ -47,7 +69,7 @@ Use a tabela para formar a PRIMEIRA hipótese, nunca para pular a confirmação.
 
 | Sintoma | Causa provável | Conserto |
 |---|---|---|
-| Automação não dispara | Malformada: gatilho fora dos tipos (`data`, `schedule` daily/hourly, `relative`, `webhook` do WhatsApp), ação que não é `notify`, condição (não existe); o `fabapp push` recusa com 400 e o índice. Ou modelo ou campo que não existe no schema: o `push` aceita e ela nunca dispara. Ou o `push` sobrescreveu o conjunto (o arquivo substitui tudo) sem `pull` antes | Reescrever no formato válido com modelo e campos do schema; `fabapp pull` antes de editar; lógica com condição vai numa função |
+| Automação não dispara | Malformada: gatilho, ação ou `where` fora do formato atual (confira em `fabapp_docs`, automations: há `cron`, `where` e a ação `run_function`); o `fabapp push` recusa com 400 e o índice. Ou modelo ou campo que não existe no schema: o `push` aceita e ela nunca dispara. Ou o `push` sobrescreveu o conjunto (o arquivo substitui tudo) sem `pull` antes | Reescrever no formato válido com modelo e campos do schema; `fabapp pull` antes de editar; lógica com condição vai numa função |
 | E-mail não chega | Limite diário; texto com URL (proibido no corpo; o link vai em `link`); destinatário sem e-mail | Ajustar; avisar o dono do limite |
 | WhatsApp/SMS/Slack não chega | Integração não ligada pelo dono no Studio | Dizer ao dono onde ligar; sem integração, WhatsApp vai por link `wa.me` |
 | Push não chega | Ninguém ativou notificações (o resultado de `sendPush` volta com `devices: 0`) | Botão `<EnablePushButton/>` visível; avisar o dono |
