@@ -26,7 +26,7 @@ perguntando sobre a sua marca, a skill não foi carregada: confira a pasta.
 ## Requisitos
 
 - Node.js 20 ou mais novo
-- Uma conta na Fabapp AI num plano que autoriza o CLI (Builder ou maior)
+- Uma conta na Fabapp AI num plano que autoriza o CLI (Dev, ou Builder ou maior)
 - Google Chrome (opcional, usado no autoteste)
 
 ## Instalação

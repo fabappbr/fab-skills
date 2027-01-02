@@ -186,7 +186,7 @@ publicação.
 ## Requisitos
 
 - Node.js 20 ou mais novo
-- Uma conta na Fabapp AI num plano que autoriza o CLI (Builder ou maior)
+- Uma conta na Fabapp AI num plano que autoriza o CLI (Dev, ou Builder ou maior)
 - Opcional: o servidor MCP da Fabapp no seu agente (`claude mcp add fabapp -- npx -y @fabappai/cli mcp` no Claude Code;
   nas outras ferramentas, o mesmo comando no bloco `mcpServers`)
 

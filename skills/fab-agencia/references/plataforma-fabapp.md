@@ -23,7 +23,7 @@ A plataforma pré-renderiza cada rota estática como HTML próprio depois do bui
 
 ## O CLI (`@fabappai/cli`, versão 0.1.6 ou mais nova)
 
-Requer Node 20+ e o plano Builder ou maior. Zero dependências; o token vai para o chaveiro do sistema.
+Requer Node 20+ e o plano Dev, ou Builder ou maior. Zero dependências; o token vai para o chaveiro do sistema.
 
 | Comando | O que faz |
 |---|---|
@@ -105,7 +105,7 @@ O layout usa `<AppImage slot="hero-atelier" prompt="..." alt="..." className="..
 - `prompt`: a descrição da cena EM INGLÊS, escrita pelas regras de `direcao-de-arte.md`. Vira o contexto da geração.
 - Sem imagem escolhida, o slot mostra um placeholder no tema, sem rede, e a página nunca exibe imagem quebrada.
 - A primeira `AppImage` da página ganha prioridade de LCP sozinha (`fetchpriority=high`, `loading=eager`). Passe `width`/`height` quando souber, para reservar o espaço e zerar CLS.
-- **A imagem real entra pelo Studio, e o CLI não gera imagem.** O gerador de imagens da plataforma só aceita a sessão do Studio (o token do CLI é recusado), então nem você nem o MCP conseguem gerar daqui. Na pré-visualização do Studio, cada slot tem o botão de trocar imagem: o dono envia a foto dele ou gera a imagem a partir do prompt (gasta créditos de criação; o Studio mostra o custo antes).
+- **A imagem real entra pelo Studio, e o CLI não gera imagem.** O gerador de imagens da plataforma só aceita a sessão do Studio (o token do CLI é recusado), então nem você nem o MCP conseguem gerar daqui. Na pré-visualização do Studio, cada slot tem o botão de trocar imagem: o dono envia a foto dele ou gera a imagem a partir do prompt (gasta créditos de criação; o Studio mostra o custo antes). No plano Dev, que não tem a IA do Studio, o dono só envia imagens prontas; gerar exige o Starter ou maior.
 - **A troca do Studio grava no CÓDIGO.** Ela escreve `src="<url>"` na própria tag `<AppImage>`, localizando a tag pela linha do arquivo. Duas consequências que você precisa respeitar desde a construção:
   1. **Uma `<AppImage>` por linha, nunca dentro de `.map()`.** Numa lista, todos os itens dividem a mesma linha e a troca é recusada. Desenrole: um componente de cartão que recebe a imagem como prop (`image={<AppImage slot="..." ... />}`), uma linha por item.
   2. **Depois das trocas, o código do servidor está à frente do seu.** Antes de editar o site de novo: garanta que todas as suas edições locais já foram publicadas, e rode `fabapp dev --reset` para trazer o código do servidor (com os `src`) para o workspace. Editar e publicar o arquivo antigo apaga as imagens escolhidas.
@@ -192,6 +192,6 @@ Uma integração que o dono não conectou não é erro para contornar: a funçã
 
 ## Limites e custos que o usuário precisa ouvir
 
-- O CLI exige plano Builder ou maior.
+- O CLI exige o plano Dev, ou Builder ou maior.
 - Escrever o código aqui não gasta créditos da plataforma; gerar imagem no Studio gasta créditos de criação; e-mail, SMS e outros canais pagos gastam créditos de integração.
 - Confira planos e preços atuais no site da Fabapp em vez de repetir número escrito aqui.
