@@ -16,7 +16,7 @@ Rode em silêncio, reporte como checklist (✓ ou ✗ por linha, com o plano par
 
 1. **Node 20 ou mais novo:** `node --version`.
 2. **CLI e sessão:** `npx -y @fabappai/cli@latest status`. Mostra `host`, `session` e `directory`. Chame sempre por `npx -y @fabappai/cli@latest <comando>` até existir `fabapp` no PATH.
-3. **Login:** `npx -y @fabappai/cli@latest login`. O terminal mostra um código e abre o navegador; o dono aprova no Studio (Configurações → CLI). Só o plano **Builder ou maior** autoriza o CLI; o gratuito e o Starter não. Sem navegador: `--no-open`. Verifique com `status`: a linha `session` precisa mostrar a conta e `scope read write`. `logout` esquece o token só nesta máquina; revogar é no Studio.
+3. **Login:** `npx -y @fabappai/cli@latest login`. O terminal mostra um código e abre o navegador; o dono aprova no Studio (Configurações → CLI). Só o plano **Dev, ou Builder ou maior**, autoriza o CLI; o gratuito e o Starter não. Sem navegador: `--no-open`. Verifique com `status`: a linha `session` precisa mostrar a conta e `scope read write`. `logout` esquece o token só nesta máquina; revogar é no Studio.
 4. **Projeto:** app novo: `fabapp create "<Nome>"` (cria projeto e primeira surface e vincula a pasta; `--app <nome>` nomeia a surface). App que já existe: peça o id do projeto (fica na URL do Studio) e rode `fabapp link <id>`.
 5. **Definição no disco:** `fabapp pull`.
 6. **Pré-visualização local:** `fabapp dev` (o primeiro monta `.fabapp/workspace` e instala dependências; leva minutos). Opções: `--app <slug>`, `--port <n>`, `--reset`.
@@ -241,13 +241,13 @@ export default function Services() {
 
 ## 7. Lado servidor
 
-### Funções de backend (plano Starter ou maior)
+### Funções de backend (plano Dev, ou Starter ou maior)
 
 - Uma por arquivo: `functions/<nome>.ts` na RAIZ do workspace (não em `src/`, sem subpasta). Nome com letras, dígitos, `_` e `-`.
 - Manifesto obrigatório `fab.functions.json` na raiz: `{"functions": {"contact": {"auth": "public"}, "close-month": {"auth": "role:manager"}}}`. Valores: `"user"` (logado), `"public"`, `"role:<slug>"`. **O `fabapp deploy` não confere o manifesto:** entrada faltando ou JSON quebrado vira `"user"` em silêncio Confira antes.
 - `export default async function (req: Request, ctx) { ... }` devolvendo `Response`. Recusa com status 4xx e corpo `{ "detail": "..." }` (é o que vira `ApiError.message`). Use `try/catch`: exceção que escapa manda a pilha ao navegador.
 - `ctx`: `user` (`{id, email}` ou `null`), `collection()` (roda com privilégio da PLATAFORMA, ignora o `access`: a função é a fronteira de autorização, confira `ctx.user` contra o registro), `ai.invokeLLM/generateImage/extractData`, `notify(canal, { message, to, subject?, link? })` com canais `email`, `sms`, `slack`, `discord`, `discord_dm`, `sendPush`, `integrations.call`, `callConnector`, `google.*`, `orgs.*`, `callFunction`, `agent(nome).run`, `log`. Não há `ctx.secrets`, `ctx.env`, `ctx.admin`.
-- 30 segundos por chamada síncrona. Execução em segundo plano: até 120 s e 2 ao mesmo tempo no Starter, até 900 s e 5 ao mesmo tempo no Builder ou maior. `fetch` para URL pública permitido. Proibidos: `process.env`, `eval`, `import()` dinâmico, `child_process`. Pacotes npm só se declarados no `package.json`.
+- 30 segundos por chamada síncrona. Execução em segundo plano: até 120 s e 2 ao mesmo tempo no Dev e no Starter, até 900 s e 5 ao mesmo tempo no Builder ou maior. `fetch` para URL pública permitido. Proibidos: `process.env`, `eval`, `import()` dinâmico, `child_process`. Pacotes npm só se declarados no `package.json`.
 - No app: `await callFunction<T>("nome", payload)` de `@/lib/fab-client`. Nunca importe `functions/*` de `src/`.
 - Função `public` que grava: um único insert validado. É também o único endpoint de entrada (webhook com lógica).
 
@@ -310,7 +310,7 @@ O `fabapp deploy` não passa pelo QA do gerador da plataforma (só confere o bá
 accordion, address-input, alert, alert-dialog (`ConfirmDialog`), app-header, app-image, avatar, badge, breadcrumb, button, calendar, card, chart, checkbox, color-picker, combobox, command, currency-input, data-table, date-picker, description-list, dialog, dropdown-menu, empty-state, field, file-upload, icon, icon-picker, image-upload, input, label, loading-button, motion, otp-input, page-header (`PageHeader`, `FormSection`), pagination, phone-input, popover, progress, radio-group (`RadioCard`), reveal, scroll-area, scroll-row, select, separator, sheet, skeleton, slider, social-auth, sonner, spinner, stat-card, stepper, switch, table, tabs, tags-input, textarea, timeline, tooltip. Importe de `@/components/ui/<arquivo>`.
 
 - **Motion** (`@/components/ui/motion`): `Counter` (`value`, `duration`, `prefix`, `suffix`), `Marquee` (`speed`), `Parallax` (`speed`), `Pin` (`height`), `ScrollScale` (`from`, `to`, `fade`), `TextReveal` (`by: "word"`, `stagger`, `as`), `useInView`, `useReducedMotion`, `useScrollProgress`. Entrada por scroll: `<Reveal delay={Math.min(i, 6) * 60}>`. Todos honram movimento reduzido.
-- **`AppImage`:** `slot` (kebab-case único e estável), `prompt` (a cena EM INGLÊS), `alt`, `className`, `width`/`height`, `priority`. A primeira da página ganha prioridade de LCP sozinha. **O CLI não gera imagem:** o dono troca ou gera cada slot no Studio (gasta créditos de criação), e a troca grava `src` na própria tag, localizada pela LINHA. Por isso: uma `AppImage` por linha, nunca dentro de `.map()`. Depois das trocas, faça deploy do que é seu e `fabapp dev --reset` antes de editar de novo, ou o próximo deploy apaga as imagens.
+- **`AppImage`:** `slot` (kebab-case único e estável), `prompt` (a cena EM INGLÊS), `alt`, `className`, `width`/`height`, `priority`. A primeira da página ganha prioridade de LCP sozinha. **O CLI não gera imagem:** o dono troca ou gera cada slot no Studio (gasta créditos de criação), e a troca grava `src` na própria tag, localizada pela LINHA. No plano Dev, que não tem a IA do Studio, o dono só envia imagens prontas; gerar exige o Starter ou maior. Por isso: uma `AppImage` por linha, nunca dentro de `.map()`. Depois das trocas, faça deploy do que é seu e `fabapp dev --reset` antes de editar de novo, ou o próximo deploy apaga as imagens.
 - **Peças prontas** (de `@/lib/fab-client`): `Chat`, `SlotPicker`, `AvailabilityManager`, `AgendaBoard`, `Feed`, `Rating`, `Chart` (SVG leve; também há `Chart` do recharts em `@/components/ui/chart`), `PaymentMethods`, `RichTextEditor`/`RichText`, `VideoPlayer`, `OrgSwitcher`, `Members`, `PairingGate`, `InviteCode`, `CsvImport`, `CsvExport`, `DocTemplate`, `QRCode`, `QRScanner`, `PdfReader`, `TwoFactor`, `MagicLink`.
 
 ## 9. Verificar antes de dizer pronto
@@ -333,7 +333,7 @@ O Studio continua sendo do dono para o que é dele: trocar e gerar imagens dos s
 
 ## 11. Limites e custos que o dono precisa ouvir
 
-- CLI: plano Builder ou maior. Funções de backend: plano Starter ou maior (no gratuito, `callFunction` responde 403 `feature_locked`). Franquia mensal de funções por plano: Starter 60 GiB-hora em até 2 apps, Builder 200, Business 600, Enterprise 2000 (Builder ou maior sem limite de apps). Tamanho Standard: Business ou maior. Sempre ligada: Enterprise. Domínio próprio e remoção do selo: recurso de plano, configurado no Studio.
+- CLI: plano Dev, ou Builder ou maior. Funções de backend: plano Dev, ou Starter ou maior (no gratuito, `callFunction` responde 403 `feature_locked`). Franquia mensal de funções por plano: Dev 100 GiB-hora em até 10 apps, Starter 60 em até 2 apps, Builder 200, Business 600, Enterprise 2000 (Builder ou maior sem limite de apps). No Dev, sem franquia e sem créditos de integração, as funções pausam (402 `functions_paused`) até a franquia renovar ou entrarem créditos; nos outros planos só ficam mais lentas. Tamanho Standard: Business ou maior. Sempre ligada: Enterprise. Domínio próprio e remoção do selo: recurso de plano, configurado no Studio.
 - Escrever código aqui não gasta créditos da plataforma. Gerar imagem ou código pela IA do Studio gasta créditos de criação; IA no app e canais pagos gastam créditos de integração.
 - Preços: confira no site da Fabapp, não repita número daqui.
 
@@ -348,7 +348,7 @@ Nunca guarde segredo, token ou dado pessoal de cliente nesse arquivo.
 ## Divergências conferidas
 
 - CLI: npm publica 0.1.6; o repositório tem 0.1.7 (o `deploy` recusa arquivo não texto). Use `@latest`.
-- Plano: "Builder" (docs) e "Pro+" (contrato do Studio) são o mesmo plano (código `pro`, nome Builder), que liga o `cli`; o `functions` já vem desde o Starter.
+- Plano: "Builder" (docs) e "Pro+" (contrato do Studio) são o mesmo plano (código `pro`, nome Builder), que liga o `cli`; o `functions` já vem desde o Starter. O plano Dev (código `dev`) liga os dois e não inclui a IA do Studio.
 - `@/lib/fab-sdk` não exporta `formatMoney`, `formatDate`, `callFunction`, `agent`, `RequirePlan`, `QuotaGate` nem as peças, ao contrário do que a documentação sugere; `@/lib/fab-client` exporta tudo.
 - `notify` no cliente aceita também `email` (a doc do SDK omite).
 - `src/components/ui/*` e as peças `fab-*.tsx` são editáveis no modo padrão `app-owned`; só a camada do SDK é imutável.

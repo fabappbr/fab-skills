@@ -21,6 +21,7 @@ Use a tabela para formar a PRIMEIRA hipótese, nunca para pular a confirmação.
 |---|---|---|---|
 | 401 | Não entrou (sessão ausente ou vencida) | Tela privada fora da guarda de login; chamada antes de o login carregar (`isLoading`) | Guarda: enquanto `isLoading`, Skeleton; sem login, `<Navigate to="/login" replace />`. Tela mostra "Entre para continuar" |
 | 402 | Sem crédito (IA dentro do app, integrações) | `invokeLLM`, `generateImage`, `extractData`, integração paga | Mensagem clara ao usuário; dizer ao dono que é crédito, não defeito |
+| 402 `functions_paused` | As funções da conta estão pausadas | Plano Dev sem franquia de funções e sem créditos de integração | Dizer ao dono: voltam quando a franquia renova ou entram créditos; não é defeito do código |
 | 403 | Sem permissão | Regra `create` fechada para quem envia (formulário de visitante sem `create:'public'`); alterar/apagar registro de outra pessoa (padrão: só o dono altera); papel sem a permissão; `sendPush` por quem não é admin; pessoa que ainda não confirmou o e-mail | Achar QUAL regra recusa e ajustar só ela ao uso real. Formulário de visitante: `{"read":"role:admin","create":"public","update":"role:admin","delete":"role:admin"}` |
 | 403 "e-mail não verificado" logo depois do cadastro | App com confirmação de e-mail no modo obrigatório: a pessoa existe mas não confirmou, e o servidor recusa toda chamada dela | Código grava `collection(...).create` logo após `signup()` | Dado extra do cadastro no `profile` do `signup()`; demais gravações esperam `user.email_verified`; tela "Confirme seu e-mail" + `resendVerification()`, com aviso de que o e-mail pode não ter chegado |
 | 404 | Rota ou registro não existe | Link para rota fora de `src/routes.tsx`; chamada a `/api/<coisa>` inventada; id que não existe | Rota real; tela de "não encontrado" com voltar. App não tem servidor próprio: lógica de servidor é função de backend |
@@ -36,7 +37,7 @@ Use a tabela para formar a PRIMEIRA hipótese, nunca para pular a confirmação.
 | TODA ação da mesma função falha, de uma hora para outra, com mensagem genérica (424) | O arquivo da função importa algo que não chega ao servidor: `../src/...` ou `@/...` (o servidor recebe só a pasta `functions/`), ou pacote fora do `package.json`. O app compila, mas a função cai antes da primeira linha e nenhum `try/catch` dela roda | buscar `import` em `functions/`; ver qual edição criou o `import` | Trazer o código para dentro do próprio arquivo da função e apagar a cópia de `src/`. Não mexer nas telas |
 | 404 `function_not_found` | Nome diferente entre a chamada e o arquivo, ou arquivo fora de `functions/` na raiz | buscar no código por `callFunction(` e comparar com os arquivos | Mesmo nome nos dois lados |
 | 401 ou 403 antes de a função rodar | `fab.functions.json` pede login ou papel que a pessoa não tem; função fora do manifesto vale como `"user"` | Ler o manifesto e pensar com que papel a pessoa entra | Ajustar só essa entrada. `"public"` apenas para tela que funciona sem login |
-| 403 `feature_locked` ou `function_apps_limit` | O plano do dono não libera funções, ou já há 2 apps com função no Starter | A mensagem do erro | Dizer ao dono; não é defeito do código |
+| 403 `feature_locked` ou `function_apps_limit` | O plano do dono não libera funções, ou já há 2 apps com função no Starter (10 no Dev) | A mensagem do erro | Dizer ao dono; não é defeito do código |
 | 422 em toda chamada | A tela envia `{ id }` e a função lê `{ postId }`, ou a função grava campo fora do schema | Comparar o objeto enviado, o que a função lê do corpo e o schema | Um nome só nos três lugares |
 | 424 `function_failed`, mensagem genérica | Exceção que a função não tratou | Procurar `await` fora de `try/catch` | `try/catch` no corpo inteiro, 4xx com `detail`, `ctx.log` do erro |
 | Responde certo e a tela não muda | A tela lê `res.liked` e a função devolve `{ ok, data: { liked } }` | Comparar o `Response` com o que a tela lê | Alinhar o formato |
@@ -62,7 +63,7 @@ Use a tabela para formar a PRIMEIRA hipótese, nunca para pular a confirmação.
 | Valor com centavo errado (0,30000000004) | Soma de float | Somar em centavos inteiros e formatar com `formatMoney` |
 | Lista lenta ou incompleta | Busca tudo e filtra no navegador; sem paginação | `filter`, `sort`, `limit`, `offset` no servidor; busca com espera de ~300 ms |
 | Lista não atualiza sozinha | Esperado: `list` é uma leitura. `setInterval` em lista é proibido | `useLive(model, { filter, sort, limit })` |
-| Conteúdo externo não carrega (feed, API de terceiros) | O navegador bloqueia (CORS) | Função de backend (`functions/<nome>.ts`, com `fetch` para a URL pública); funções vêm desde o plano Starter |
+| Conteúdo externo não carrega (feed, API de terceiros) | O navegador bloqueia (CORS) | Função de backend (`functions/<nome>.ts`, com `fetch` para a URL pública); funções vêm no Dev e desde o plano Starter |
 | Imagem quebrada | `<img>` com URL externa | `AppImage` (decorativa) ou imagem do registro |
 
 ## Automação, notificação e pagamento
@@ -88,4 +89,4 @@ Use a tabela para formar a PRIMEIRA hipótese, nunca para pular a confirmação.
 | Imagens escolhidas no Studio sumiram depois de um deploy | O Studio gravou o `src` no código do servidor e o deploy mandou por cima a versão antiga do arquivo | Depois de trocas no Studio, publicar o que é seu e rodar `fabapp dev --reset` ANTES de editar; para recuperar, o dono troca de novo ou restaura pelo histórico do Studio |
 | O `dev` avisa que o template mudou | A plataforma atualizou o template desde que o workspace foi montado | Deploy das suas edições, depois `fabapp dev --reset` (apaga as edições locais) |
 | Visitante sem login é recusado numa função que devia ser pública | Entrada faltando ou JSON quebrado em `fab.functions.json`: o `deploy` não confere e usa `"user"` em silêncio | Uma entrada por arquivo de `functions/`, JSON válido, deploy |
-| `callFunction` responde 403 `feature_locked` | Recurso de plano | Dizer ao dono que funções exigem o plano Starter ou maior |
+| `callFunction` responde 403 `feature_locked` | Recurso de plano | Dizer ao dono que funções exigem o plano Dev, ou Starter ou maior |

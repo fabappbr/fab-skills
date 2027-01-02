@@ -7,7 +7,7 @@ Cheque aqui antes de inventar um diagnóstico. Para qualquer coisa da plataforma
 | Sintoma | Causa | Conserto |
 |---|---|---|
 | `not authorised for https://api.fabapp.ai` | A máquina não fez login, ou o token foi revogado | `fabapp login` e aprovar no Studio; conferir com `fabapp status` |
-| O login é recusado ou a aprovação não aparece | A conta está no plano gratuito; o CLI exige Builder ou maior | Diga ao usuário com clareza; o upgrade é no Studio |
+| O login é recusado ou a aprovação não aparece | A conta está no plano gratuito ou no Starter; o CLI exige o plano Dev, ou Builder ou maior | Diga ao usuário com clareza; o upgrade é no Studio |
 | `this machine is authorised read-only` | O login foi feito com `--scopes "read"` | `fabapp login --scopes "read write"` |
 | `this directory is not linked to a project` | A pasta não tem `.fabapp/config.json` | `fabapp link <id>` ou `fabapp create "<nome>"` na pasta certa |
 | `project ... not found, or this account has no access` | Id errado, ou a conta autorizada não tem acesso | Confira o id na URL do Studio e a conta em `fabapp status` |
@@ -54,7 +54,7 @@ Cheque aqui antes de inventar um diagnóstico. Para qualquer coisa da plataforma
 | Os slots mostram placeholders coloridos no ar | Nenhuma imagem foi escolhida ou gerada para o slot | Normal até o dono trocar no Studio; guie a troca slot por slot |
 | O Studio recusa trocar a imagem de um item de lista ("edição manual indisponível") | A troca escreve `src` na tag pela linha do arquivo, e numa `.map()` todos os itens dividem a mesma linha | Uma `<AppImage>` por linha: desenrole a lista em componentes que recebem a imagem como prop, publique, e peça a troca de novo |
 | As imagens escolhidas no Studio sumiram depois de um deploy | O Studio gravou os `src` no código do servidor e o deploy mandou por cima a versão antiga do arquivo | Depois de trocas no Studio, publique o que for seu e rode `fabapp dev --reset` ANTES de editar de novo; para recuperar, peça a troca outra vez ou restaure a versão pelo histórico do Studio |
-| Tentar gerar imagem pelo CLI ou por uma chamada à API responde 401 | O gerador de imagens só aceita a sessão do Studio | Não há caminho pelo CLI hoje: as imagens são geradas pelo dono no Studio |
+| Tentar gerar imagem pelo CLI ou por uma chamada à API responde 401 | O gerador de imagens só aceita a sessão do Studio | Não há caminho pelo CLI hoje: o dono gera ou envia as imagens no Studio. No plano Dev, que não tem a IA do Studio, o dono só envia imagens prontas; gerar exige o Starter ou maior. |
 | Imagem quebrada | `src` com nome de arquivo solto ou caminho relativo | Sem `src` (deixe o slot resolver) ou URL absoluta `https://` |
 | Imagem gerada traz logotipo ou texto | O modelo contrabandeou marca ou letras | Gere de novo reforçando "no text, no logos, no lettering, no watermarks"; nunca publique com marca de terceiro |
 | Imagens do site não parecem da mesma sessão | Prompts sem a frase de tratamento compartilhado | Repita a mesma frase de luz, paleta e grão em todos os prompts e regenere as que destoam |
