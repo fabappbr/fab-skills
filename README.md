@@ -1,6 +1,6 @@
 # Fab Skills
 
-32 skills da Equipe Fabapp para construir e editar apps e sites na [Fabapp AI](https://fabapp.ai) com o seu agente de
+33 skills da Equipe Fabapp para construir e editar apps e sites na [Fabapp AI](https://fabapp.ai) com o seu agente de
 IA no terminal: Claude Code, Codex, OpenCode, Cursor, Gemini CLI, GitHub Copilot e qualquer ferramenta que leia
 skills no formato aberto (uma pasta com `SKILL.md` e `references/`).
 
@@ -34,6 +34,7 @@ confundirem com outras skills instaladas.
 | `fab-spec-de-sistema` | Sistemas de várias telas completos e coerentes: o que cada tela contém, campos, filtros, ações, papéis e status. |
 | `fab-verificar-antes-de-entregar` | O agente só diz "pronto" depois de conferir: compilação, busca no código, pré-visualização e deploy. |
 | `fab-corrigir-bug` | Causa antes de conserto, uma hipótese por vez, e a regra das três tentativas. |
+| `fab-trazer-app-existente` | Traz para a Fabapp um app feito fora dela (GitHub, ZIP, Lovable, Next.js, Supabase): inventário, o que muda dito antes, reconstrução e conferência tela por tela. |
 
 **Base técnica**
 
