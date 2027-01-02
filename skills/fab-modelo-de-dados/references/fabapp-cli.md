@@ -71,7 +71,7 @@ Ferramentas de leitura: `fabapp_docs` (o contrato; **chame primeiro**), `fabapp_
 - Fiação e build: `src/index.css`, `src/fab-theme.css` (escrito pelo tema a cada build), `src/main.tsx`, `src/App.tsx`, `index.html`, `vite.config.ts`, `tsconfig*.json`, `lazy-routes.ts`, `fab-plugins.ts`/`.json`, `public/sw.js`, `public/manifest.webmanifest`.
 - Qualquer `vite.config.*`, `postcss.config.*`, `tailwind.config.*`, `babel.config.*` em qualquer pasta nunca roda; `@plugin` e `@config` em CSS são removidos.
 
-**Nunca coloque binário no workspace** (`png`, `jpg`, `webp`, `woff2`, `mp4`...). O `deploy` só leva texto; mídia sobe pelo Studio e entra por URL. SVG e JSON de Lottie podem viver em `src/`.
+**Imagens vão em `public/`; outro binário não viaja.** Desde o CLI 0.3.0, o `fabapp deploy` (ou só `fabapp upload`) envia as imagens de `public/` (`png`, `jpg`, `gif`, `webp`, `avif`, até 10 MB cada) ao armazenamento da plataforma e grava o endereço público de cada uma em `src/cdn-assets.json`, pela chave do caminho (`assets["/img/hero.webp"]`); o app lê esse mapa. `--no-images` pula o envio. Fonte, vídeo e áudio (`woff2`, `mp4`...) não sobem: fonte vem do tema, mídia o dono envia no Studio e entra por URL. SVG e JSON de Lottie podem viver em `src/`.
 
 ### Dependências npm
 
@@ -189,12 +189,13 @@ Padrões: dono único (`task`), equipe por papel (`ticket`), público só leitur
 - **Filtro só em campo do schema**, mais os campos de dono carimbados (`created_by`, `owner_id`, `user_id`). Filtrar por `created_at`/`updated_at` dá 422 (ordenar pode). Para período, declare um campo de data próprio. Operadores: `eq, ne, gt, gte, lt, lte, in, nin, contains, starts, null`.
 - **Agregação: só `count(filtro)`.** Soma e média são no cliente a partir de `list` paginado, ou numa função.
 
-### Registros: você não semeia dados
+### Registros: o CLI não grava, o conector grava se o dono deixar
 
-O token do CLI escreve definição e código, nunca registros: as rotas de dados e de importação exigem a sessão do Studio, e o CLI e o MCP não têm ferramenta de registros (`propose_import`/`propose_data_fill` são da IA do Studio). Os caminhos reais:
+O token do CLI escreve definição e código, nunca registros, e o servidor MCP do CLI (`npx @fabappai/cli mcp`) não tem ferramenta de registros. Os caminhos reais:
+- **O conector da Fabapp**, que o dono adiciona ao assistente pelo endereço mostrado no Studio em Assistentes conectados. Se ele marcar o acesso aos registros, aparecem `fabapp_query_records`, `fabapp_create_records`, `fabapp_update_records` e `fabapp_delete_records`. São os dados REAIS do app: automações, webhooks e agentes reagem a cada registro criado.
 - **O dono no CMS do Studio** (aba de dados): cria, edita e importa planilha.
 - **O próprio app:** uma tela de administração com `<CsvImport/>` ou formulário, usada pelo dono logado como admin.
-- Nunca diga ao dono "criei os dados". Diga o que ele precisa cadastrar e onde; para teste, crie um registro pela pré-visualização e apague depois.
+- Sem o conector com esse acesso, nunca diga ao dono "criei os dados". Diga o que ele precisa cadastrar e onde; para teste, crie um registro pela pré-visualização e apague depois.
 
 ## 6. SDK: como o código fala com a plataforma
 
@@ -355,6 +356,6 @@ Nunca guarde segredo, token ou dado pessoal de cliente nesse arquivo.
 - `text-primary`: o template atual o redireciona para a cor AA; o contrato do Studio o proíbe. Use `text-primary-text`.
 - Plugins: o contrato do Studio lista 4; `fab-plugins.json` tem 9.
 - `fab.config.json` aceita também `kind`, `icon`, `allowed_roles` (`subdomain` só leitura); `fab.settings.json` só `auth`.
-- Registros: dados e importação exigem sessão do Studio; o CLI não grava registros.
+- Registros: o CLI e o MCP dele não gravam registros; o conector da Fabapp grava quando o dono marca o acesso aos registros.
 - O QA estático só roda no código gerado pela plataforma, não no `fabapp deploy`.
 - `codex mcp add` não foi confirmado (Codex ausente nesta máquina); a doc da Fabapp aponta o `config.toml`.
